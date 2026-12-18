@@ -246,6 +246,7 @@ const ES={
 "Play again":"Jugar otra vez","Again":"Otra",
 "Explore from here":"Explorar desde aquí","Play Stockfish from here":"Jugar contra Stockfish desde aquí",
 // lessons
+"Traps":"Trampas",
 "Why 3.g3?":"¿Por qué 3.g3?",
 "White fianchettoes the king's bishop to g2, where it looks down the long diagonal at d5 and at b7 on Black's queenside. That bishop is the soul of the Catalan.":"Las blancas sacan el alfil de rey a g2, desde donde mira por la gran diagonal hacia d5 y hacia b7, en el flanco de dama negro. Ese alfil es el alma de la Catalana.",
 "It plays like a Queen's Gambit with extra long-term pressure. Black's main choices are to take on c4 (the Open Catalan), to keep the centre with ...Be7 and ...c6 (the Closed Catalan), or to check with ...Bb4+.":"Se juega como un Gambito de Dama con presión a largo plazo. Las negras eligen entre tomar en c4 (la Catalana Abierta), mantener el centro con ...Ae7 y ...c6 (la Catalana Cerrada) o dar jaque con ...Ab4+.",
