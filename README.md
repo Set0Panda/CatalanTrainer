@@ -18,7 +18,7 @@ table (`cat_progress`). To turn it on, in that project:
 2. Authentication -> URL Configuration: add `https://set0panda.github.io/CatalanTrainer/` to Redirect URLs.
 
 **Data:** `tools/build.py` downloads the positions and games from Lichess (`py -3 tools/build.py 4000 200`). Lichess
-rate-limited its cloud evaluations on the first build, so few positions have a stored evaluation; the app works them out
-with Stockfish on the device instead.
+rate-limited its cloud evaluations, so the 800 most-played positions were evaluated with the app's own Stockfish
+(depth 18) instead; the app works out the rest on the device.
 
 Licence GPL-3.0 (Stockfish). Sounds: Lichess SFX set by Enigmahack (AGPLv3+). Fonts: Archivo and Inter (OFL).

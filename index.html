@@ -6,7 +6,7 @@
 <title>Catalan Trainer</title>
 <meta name="description" content="Master the Catalan Opening: every main line from the Lichess masters database, Stockfish evaluations, spaced-repetition drills, famous master games and typical plans.">
 <meta name="theme-color" content="#16241a">
-<meta name="build" content="2026-12-18.4">
+<meta name="build" content="2026-12-18.5">
 <link rel="apple-touch-icon" href="icons/cat-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -421,7 +421,7 @@ body.home.fit3 .tile{min-height:0!important;padding-top:6px!important;padding-bo
   <section id="plans" hidden>
     <div class="split">
       <div><div class="bwrap"><div class="evbar" id="pEvbar"><i></i></div><div class="boardbox"><div class="board" id="pBoard"></div><svg class="arrows" id="pArrows" viewBox="0 0 8 8"></svg></div></div>
-        <div class="navrow"><button class="ghost" id="pStart">⏮</button><button class="ghost" id="pBack">‹</button><button class="ghost" id="pFwd">›</button><button class="ghost" id="pEnd">⏭</button><span class="sp"></span><button class="ghost" id="pExplore" aria-label="Open in Explore"><span class="tl">Open in Explore</span><span class="ts">Explore</span></button><button class="ghost" id="pPlay" aria-label="Play from here"><span class="tl">Play from here</span><span class="ts">Play</span></button></div>
+        <div class="navrow"><button class="ghost" id="pStart">⏮</button><button class="ghost" id="pBack">‹</button><button class="ghost" id="pFwd">›</button><button class="ghost" id="pEnd">⏭</button><span class="sp"></span><button class="ghost" id="pExplore" aria-label="Open in Explore"><span class="tl">Open in Explore</span><span class="ts">Explore</span></button><button class="ghost" id="pDrill" aria-label="Drill from here"><span class="tl">Drill from here</span><span class="ts">Drill</span></button><button class="ghost" id="pPlay" aria-label="Play from here"><span class="tl">Play from here</span><span class="ts">Play</span></button></div>
       </div>
       <div class="panel lesson">
         <div class="chips" id="pChips"></div>
@@ -441,9 +441,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-18.4"></script>
+<script src="config.js?b=2026-12-18.5"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-18.4"></script>
+<script src="js/es.js?b=2026-12-18.5"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -865,6 +865,7 @@ function pAt(i){if(i===P.i+1&&P.i<P.moves.length)sndFor(P.pos[P.i],P.moves[P.i])
 }
 $('#pStart').onclick=()=>pAt(0);$('#pBack').onclick=()=>pAt(P.i-1);$('#pFwd').onclick=()=>pAt(P.i+1);$('#pEnd').onclick=()=>pAt(P.moves.length);
 $('#pPlay').onclick=()=>{const path=P.moves.slice(0,P.i);GM.herePath=path;$('#gFromHere').hidden=false;$('#gFrom').value='here';show('play');ENG.start();gHere()};
+$('#pDrill').onclick=()=>{let q=new Pos();for(const u of P.moves.slice(0,P.i))q=q.playUci(u);const k=q.key();if(!T[k]){alert(tr('Drilling works inside the masters book; go back to a position with master moves.'));return}S.drillFrom=k;save();show('drill');D.sess=D.sess||[0,0];dChips();newLine(k)};
 $('#pExplore').onclick=()=>{show('explore');xb.flip(S.side==='b');xGo(P.moves.slice(0,P.i))};
 $('#tPlans').onclick=()=>{show('plans');pOpen(P.l)};
 
@@ -1221,7 +1222,7 @@ async function sbInit(){
 sbInit();
 
 // ---------- what's new ----------
-const NEWS=[{"id": "cat-2026-12-18c", "date": "2026-12-18", "en": ["<b>The screen stays on</b> while you drill, play or study, so your phone doesn't dim mid-line.", "The installed app shows how many positions are due on its icon (on phones and computers that support it).", "Drill shortcuts: <b>S</b> shows the move, <b>R</b> retries the line.", "The home screen shrinks to fit any window, and line chips wrap on phones instead of being cut off."], "es": ["<b>La pantalla se mantiene encendida</b> mientras practicas, juegas o estudias, así el móvil no se apaga a mitad de una línea.", "La app instalada muestra en su icono cuántas posiciones tienes pendientes (en móviles y ordenadores que lo permiten).", "Atajos en la práctica: <b>S</b> muestra la jugada, <b>R</b> repite la línea.", "La pantalla de inicio se ajusta a cualquier ventana, y las etiquetas de líneas se ajustan en el móvil en lugar de cortarse."]},{"id": "cat-2026-12-18b", "date": "2026-12-18", "en": ["<b>New logo:</b> the Catalan bishop on its long diagonal.", "Lines are now grouped as <b>Open Catalan</b> and <b>Closed Catalan</b> in the drill, master games and My games."], "es": ["<b>Nuevo logo:</b> el alfil catalán en su gran diagonal.", "Las líneas se agrupan ahora como <b>Catalana Abierta</b> y <b>Catalana Cerrada</b> en la práctica, las partidas de maestros y Mis partidas."]},{"id": "cat-2026-12-18", "date": "2026-12-18", "en": ["<b>The Catalan Trainer is here.</b> Drill the main lines of 1.d4 Nf6 2.c4 e6 3.g3 from about 4,000 master positions, replay 200 master games, play Stockfish from any position, and fetch your own Lichess and Chess.com games."], "es": ["<b>Llega el Entrenador de la Catalana.</b> Practica las líneas principales de 1.d4 Cf6 2.c4 e6 3.g3 con unas 4.000 posiciones de maestros, repasa 200 partidas de maestros, juega contra Stockfish desde cualquier posición y trae tus partidas de Lichess y Chess.com."]}];
+const NEWS=[{"id": "cat-2026-12-18d", "date": "2026-12-18", "en": ["<b>Drill from here</b> in Plans & traps: practise a lesson's line straight away.", "Stockfish's verdict is now stored for the 800 most-played positions, so Explore shows it instantly instead of working it out first."], "es": ["<b>Practicar desde aquí</b> en Planes y trampas: practica la línea de una lección enseguida.", "El veredicto de Stockfish está guardado ahora para las 800 posiciones más jugadas, así Explorar lo muestra al instante en lugar de calcularlo primero."]},{"id": "cat-2026-12-18c", "date": "2026-12-18", "en": ["<b>The screen stays on</b> while you drill, play or study, so your phone doesn't dim mid-line.", "The installed app shows how many positions are due on its icon (on phones and computers that support it).", "Drill shortcuts: <b>S</b> shows the move, <b>R</b> retries the line.", "The home screen shrinks to fit any window, and line chips wrap on phones instead of being cut off."], "es": ["<b>La pantalla se mantiene encendida</b> mientras practicas, juegas o estudias, así el móvil no se apaga a mitad de una línea.", "La app instalada muestra en su icono cuántas posiciones tienes pendientes (en móviles y ordenadores que lo permiten).", "Atajos en la práctica: <b>S</b> muestra la jugada, <b>R</b> repite la línea.", "La pantalla de inicio se ajusta a cualquier ventana, y las etiquetas de líneas se ajustan en el móvil en lugar de cortarse."]},{"id": "cat-2026-12-18b", "date": "2026-12-18", "en": ["<b>New logo:</b> the Catalan bishop on its long diagonal.", "Lines are now grouped as <b>Open Catalan</b> and <b>Closed Catalan</b> in the drill, master games and My games."], "es": ["<b>Nuevo logo:</b> el alfil catalán en su gran diagonal.", "Las líneas se agrupan ahora como <b>Catalana Abierta</b> y <b>Catalana Cerrada</b> en la práctica, las partidas de maestros y Mis partidas."]},{"id": "cat-2026-12-18", "date": "2026-12-18", "en": ["<b>The Catalan Trainer is here.</b> Drill the main lines of 1.d4 Nf6 2.c4 e6 3.g3 from about 4,000 master positions, replay 200 master games, play Stockfish from any position, and fetch your own Lichess and Chess.com games."], "es": ["<b>Llega el Entrenador de la Catalana.</b> Practica las líneas principales de 1.d4 Cf6 2.c4 e6 3.g3 con unas 4.000 posiciones de maestros, repasa 200 partidas de maestros, juega contra Stockfish desde cualquier posición y trae tus partidas de Lichess y Chess.com."]}];
 function newsShow(){const L=LANG==='es'?'es':'en';
   $('#newsBody').innerHTML=NEWS.map(n=>'<h3>'+new Date(n.date+'T12:00').toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})+'</h3><ul>'+n[L].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
   $('#newsBack').hidden=false;$('#newsOk').focus();S.newsSeen=NEWS[0].id;saveLocal()}
