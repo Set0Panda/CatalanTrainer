@@ -94,14 +94,7 @@
    "sizes": "1280x800",
    "type": "image/png",
    "form_factor": "wide",
-   "label": "Home screen on a computer"
-  },
-  {
-   "src": "screenshots/explore-wide.png",
-   "sizes": "1280x800",
-   "type": "image/png",
-   "form_factor": "wide",
-   "label": "Exploring the opening tree"
+   "label": "Catalan Trainer home screen"
   }
  ],
  "categories": [

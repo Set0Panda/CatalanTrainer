@@ -299,7 +299,7 @@ const ES={
 "After ...Bb4+ Bd2 dxe3 Bxb4? exf2+ Ke2, Black underpromotes: fxg1=N+! with check, and Black wins material. White's best answer to the Albin is Nf3 and g3, not e3.":"Tras ...Ab4+ Ad2 dxe3 Axb4? exf2+ Re2, las Negras subpromocionan: fxg1=C+! con jaque, y ganan material. La mejor respuesta al Albin es Cf3 y g3, no e3."
 };
 // opening names from Lichess, piece by piece
-const ES_OPEN={"Classical Line":"Línea Clásica","Bogo-Indian Defense":"Defensa Bogo-India","Benoni Defense":"Defensa Benoni","Tarrasch Defense":"Defensa Tarrasch","English Opening":"Apertura Inglesa","Indian Defense":"Defensa India","Closed Variation":"Variante Cerrada","Modern Sharp Variation":"Variante Moderna Aguda","Fianchetto Variation":"Variante del Fianchetto",
+const ES_OPEN={"Open Catalan":"Catalana Abierta","Closed Catalan":"Catalana Cerrada","Catalan":"Catalana","Classical Line":"Línea Clásica","Bogo-Indian Defense":"Defensa Bogo-India","Benoni Defense":"Defensa Benoni","Tarrasch Defense":"Defensa Tarrasch","English Opening":"Apertura Inglesa","Indian Defense":"Defensa India","Closed Variation":"Variante Cerrada","Modern Sharp Variation":"Variante Moderna Aguda","Fianchetto Variation":"Variante del Fianchetto",
 "Queen's Gambit Accepted":"Gambito de Dama Aceptado","Queen's Gambit Declined":"Gambito de Dama Rehusado","Queen's Gambit":"Gambito de Dama",
 "Semi-Slav Defense Accepted":"Defensa Semieslava Aceptada","Semi-Slav Defense":"Defensa Semieslava","Slav Defense":"Defensa Eslava","Slav Gambit":"Gambito Eslavo",
 "Catalan Opening":"Apertura Catalana","Nimzo-Indian Defense":"Defensa Nimzoindia","Queen's Indian Defense":"Defensa India de Dama","Queen's Pawn Game":"Juego del Peón de Dama",
