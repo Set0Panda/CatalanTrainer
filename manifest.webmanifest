@@ -8,25 +8,25 @@
  "theme_color": "#16241a",
  "icons": [
   {
-   "src": "icons/icon-192.png",
+   "src": "icons/cat-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/icon-512.png",
+   "src": "icons/cat-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/icon-maskable-512.png",
+   "src": "icons/cat-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "icon.svg",
+   "src": "cat-icon.svg",
    "sizes": "any",
    "type": "image/svg+xml",
    "purpose": "any"
@@ -42,7 +42,7 @@
    "url": "./?go=drill",
    "icons": [
     {
-     "src": "icons/icon-192.png",
+     "src": "icons/cat-192.png",
      "sizes": "192x192",
      "type": "image/png"
     }
@@ -55,7 +55,7 @@
    "url": "./?go=play",
    "icons": [
     {
-     "src": "icons/icon-192.png",
+     "src": "icons/cat-192.png",
      "sizes": "192x192",
      "type": "image/png"
     }
@@ -68,7 +68,7 @@
    "url": "./?go=explore",
    "icons": [
     {
-     "src": "icons/icon-192.png",
+     "src": "icons/cat-192.png",
      "sizes": "192x192",
      "type": "image/png"
     }
@@ -81,7 +81,7 @@
    "url": "./?go=mine",
    "icons": [
     {
-     "src": "icons/icon-192.png",
+     "src": "icons/cat-192.png",
      "sizes": "192x192",
      "type": "image/png"
     }

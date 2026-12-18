@@ -6,11 +6,11 @@
 <title>Catalan Trainer</title>
 <meta name="description" content="Master the Catalan Opening: every main line from the Lichess masters database, Stockfish evaluations, spaced-repetition drills, famous master games and typical plans.">
 <meta name="theme-color" content="#16241a">
-<meta name="build" content="2026-12-18.3">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="build" content="2026-12-18.4">
+<link rel="apple-touch-icon" href="icons/cat-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="cat-icon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:dark;--bg:#14301f;--card:#1c3f2a;--card2:#24503a;--line:rgba(243,236,217,.14);--ink:#f3ecd9;--mute:#b7c4b2;--acc:#f2b632;--accd:#a87a14;--ok:#7cf0b0;--bad:#ff6b4a;--lt:#efe6cf;--dk:#78a06f;--wbar:#f2efe6;--bbar:#1a1714}
 @font-face{font-family:'Archivo';font-weight:500 900;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2')}
@@ -441,9 +441,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-18.3"></script>
+<script src="config.js?b=2026-12-18.4"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-18.3"></script>
+<script src="js/es.js?b=2026-12-18.4"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
