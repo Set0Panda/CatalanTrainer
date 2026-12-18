@@ -245,6 +245,7 @@ const ES={
 "Your drill: due for review":"Tu práctica: pendiente de repaso","Your drill: practised {0}×, {1} right":"Tu práctica: {0} veces, {1} bien","Accepted in your drill":"Aceptada en tu práctica",
 "Play again":"Jugar otra vez","Again":"Otra",
 "Explore from here":"Explorar desde aquí","Play Stockfish from here":"Jugar contra Stockfish desde aquí",
+"New line.":"Línea nueva.",
 // lessons
 "Traps":"Trampas",
 "Why 3.g3?":"¿Por qué 3.g3?",

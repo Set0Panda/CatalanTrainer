@@ -6,7 +6,7 @@
 <title>Catalan Trainer</title>
 <meta name="description" content="Master the Catalan Opening: every main line from the Lichess masters database, Stockfish evaluations, spaced-repetition drills, famous master games and typical plans.">
 <meta name="theme-color" content="#16241a">
-<meta name="build" content="2026-12-18.7">
+<meta name="build" content="2026-12-18.8">
 <link rel="apple-touch-icon" href="icons/cat-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -453,9 +453,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-18.7"></script>
+<script src="config.js?b=2026-12-18.8"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-18.7"></script>
+<script src="js/es.js?b=2026-12-18.8"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -678,7 +678,9 @@ function newLine(fromKey,replay){
   const gk=gambitKey();D={replay:replay||null,oppSeq:[],startKey:fromKey&&T[fromKey]?fromKey:S.drillFrom&&T[S.drillFrom]?S.drillFrom:gk,path:[],tries:0,missed:false,sess:D.sess||[0,0],done:false};
   // replay the moves from the start position to the chosen line
   D.pos=new Pos();D.path=pathTo(D.startKey)||['d2d4','g8f6','c2c4','e7e6','g2g3'];for(const u of D.path)D.pos=D.pos.playUci(u);
-  D.key=D.pos.key();db.flip(S.side==='b');dStats();dStep();
+  D.key=D.pos.key();db.flip(S.side==='b');
+  fb('info',tr('New line.')+' '+tr('Your move as {0}.',tr(S.side==='w'?'White':'Black'))); // don't carry the last line's message over
+  dStats();dStep();
 }
 function pathTo(k){ // breadth-first search through the tree from the start
   const s=new Pos().key(),prev=new Map([[s,null]]),q=[s];
