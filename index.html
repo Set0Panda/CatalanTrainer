@@ -6,7 +6,7 @@
 <title>Catalan Trainer</title>
 <meta name="description" content="Master the Catalan Opening: every main line from the Lichess masters database, Stockfish evaluations, spaced-repetition drills, famous master games and typical plans.">
 <meta name="theme-color" content="#16241a">
-<meta name="build" content="2026-12-18.2">
+<meta name="build" content="2026-12-18.3">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -203,7 +203,7 @@ body.home #home{flex:1;display:flex;flex-direction:column;justify-content:center
 .ts{display:none}
 details.note summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:13px}
 details.note[open] summary{margin-bottom:4px}
-@media(max-width:560px){#play .panel .navrow label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#play .panel .navrow select{flex:1 1 0;min-width:0}#gSearch{min-width:0!important;flex:1 1 0!important}#gLine{max-width:44%}.tl{display:none}.ts{display:inline}.navrow{gap:5px}.navrow .ghost{padding:7px 9px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-2px;padding:0 2px 2px}.chips::-webkit-scrollbar{display:none}html[lang=es] .navrow .ghost{padding:7px 7px;font-size:14px}.chip{flex:none;white-space:nowrap}.navrow .big{padding:9px 14px;font-size:15px}.panel{padding:12px}}
+@media(max-width:560px){#play .panel .navrow label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#play .panel .navrow select{flex:1 1 0;min-width:0}#gSearch{min-width:0!important;flex:1 1 0!important}#gLine{max-width:44%}.tl{display:none}.ts{display:inline}.navrow{gap:5px}.navrow .ghost{padding:7px 9px}html[lang=es] .navrow .ghost{padding:7px 7px;font-size:14px}.chip{flex:none;white-space:nowrap}.navrow .big{padding:9px 14px;font-size:15px}.panel{padding:12px}}
 @media(max-width:859px) and (min-height:540px){
  body:not(.home) .app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-bottom:max(8px,env(safe-area-inset-bottom));overflow:hidden}
  body:not(.home) header.top{margin-bottom:8px;flex:none}
@@ -236,6 +236,15 @@ details.note[open] summary{margin-bottom:4px}
 @media(max-height:740px){.hm{padding-top:58px;gap:8px}.tag,.foot .cred{display:none}.playBtn{min-height:56px;font-size:27px}}
 @media (max-width:430px){.tile.sm b{font-size:13.5px!important;line-height:1.12}.tile.sm{padding-left:6px!important;padding-right:6px!important}}
 @media (max-height:600px){.hm{gap:5px!important;padding-top:50px!important}.hstats{margin-bottom:0}}
+/* home: squeeze step by step until it fits the window (set by homeFit) */
+body.home.fit1 .hm{gap:5px!important;padding-top:48px!important;padding-bottom:6px!important}
+body.home.fit1 .foot{display:none}
+body.home.fit2 .brand .logo{width:52px!important;height:52px!important;border-radius:14px!important}
+body.home.fit2 .brand .ttl{font-size:25px!important}
+body.home.fit2 .playBtn{min-height:50px!important;font-size:26px!important}
+body.home.fit2 .row{padding:5px 12px!important}
+body.home.fit3 .tiles .tile em{display:none}
+body.home.fit3 .tile{min-height:0!important;padding-top:6px!important;padding-bottom:6px!important}
 </style>
 </head>
 <body>
@@ -432,9 +441,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-18.2"></script>
+<script src="config.js?b=2026-12-18.3"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-18.2"></script>
+<script src="js/es.js?b=2026-12-18.3"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -542,7 +551,10 @@ function chipShow(q){const c=$(q),o=c&&c.querySelector('.chip.on');if(o)setTimeo
 const SCREENS=['home','explore','drill','games','plans','play','settings','mine'];
 let depth=0; // history steps pushed since home
 function push(st){history.pushState(st,'');depth++}
-function show(s,fromBack){if(!fromBack&&s!=='home'&&s!==cur)push({s});SCREENS.forEach(x=>$('#'+x).hidden=x!==s);document.body.classList.toggle('home',s==='home');$('#title').textContent=tr(({explore:'Explore',drill:'Drill',games:'Master games',plans:'Plans & traps',play:'Play Stockfish',settings:'Settings',mine:'My games'})[s]||'');$('#homeBtn').hidden=s==='home';window.scrollTo(0,0);cur=s;if(s==='home')renderHome()}
+let WAKE=null;
+function wakeSet(on){try{if(on&&!WAKE&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(l=>{WAKE=l;l.addEventListener('release',()=>{if(WAKE===l)WAKE=null})}).catch(()=>{});else if(!on&&WAKE){WAKE.release();WAKE=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wakeSet(['drill','play','games','explore','plans'].includes(cur))});
+function show(s,fromBack){wakeSet(['drill','play','games','explore','plans'].includes(s));if(s!=='home')document.body.classList.remove('fit1','fit2','fit3');if(!fromBack&&s!=='home'&&s!==cur)push({s});SCREENS.forEach(x=>$('#'+x).hidden=x!==s);document.body.classList.toggle('home',s==='home');$('#title').textContent=tr(({explore:'Explore',drill:'Drill',games:'Master games',plans:'Plans & traps',play:'Play Stockfish',settings:'Settings',mine:'My games'})[s]||'');$('#homeBtn').hidden=s==='home';window.scrollTo(0,0);cur=s;if(s==='home')renderHome()}
 let cur='home';
 let goingHome=false;
 // Home always ends on the home screen: show it now, then drop the screens this visit added to the history
@@ -739,7 +751,7 @@ function mineDrill(side){ // practise every position where you left the book wit
 $('#dRetry').onclick=()=>newLine(D.startKey,D.oppSeq.slice());
 function dTricky(){ // the positions you miss most, as White or Black
   const rows=Object.entries(S.cards).filter(([k,c])=>T[k]&&myTurn(k)&&c.n-c.ok>0).sort((a,b)=>(b[1].n-b[1].ok)-(a[1].n-a[1].ok)||a[1].b-b[1].b).slice(0,4);
-  $('#dTricky').innerHTML=rows.length?'<div class="sub" style="margin:6px 0 4px">'+tr('Your trickiest positions')+'</div><div class="chips">'+rows.map(([k,c])=>{const p=pathTo(k);return `<button class="chip" data-k="${esc(k)}" title="${esc(p?sL(lineText(p)):'')}">${esc(p?sL(lineText(p).split(' ').slice(-2).join(' ')):'?')} · ${tr('missed {0}',c.n-c.ok)}</button>`}).join('')+'</div>':'';
+  $('#dTricky').innerHTML=rows.length?'<div class="sub" style="margin:6px 0 4px">'+tr('Your trickiest positions')+'</div><div class="chips">'+rows.map(([k,c])=>{const p=pathTo(k);return `<button class="chip" data-k="${esc(k)}" title="${esc(p?sL(lineText(p)):'')}">${esc(!p?'?':p.length?sL(lineText(p).split(' ').slice(-2).join(' ')):tr('Start position'))} · ${tr('missed {0}',c.n-c.ok)}</button>`}).join('')+'</div>':'';
   $('#dTricky').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k,p=pathTo(k);if(!p)return;newLine(gambitKey());D.path=p;D.pos=new Pos();for(const u of p)D.pos=D.pos.playUci(u);D.key=D.pos.key();dStep()});
 }
 $('#tDrill').onclick=()=>{show('drill');D.sess=D.sess||[0,0];dChips();newLine()};
@@ -1023,6 +1035,7 @@ document.addEventListener('keydown',e=>{if((e.target.closest&&e.target.closest('
   e.preventDefault();$(k==='ArrowLeft'?a[0]:a[1]).click()});
 document.addEventListener('keydown',e=>{if((e.target.closest&&e.target.closest('input,select,textarea'))||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='Escape'&&cur!=='home'){e.preventDefault();$('#homeBtn').click();return}
+  if(cur==='drill'&&(e.key==='r'||e.key==='s')){e.preventDefault();$(e.key==='r'?'#dRetry':'#dShow').click();return}
   if(cur==='drill'){if(e.key==='Enter'||e.key==='n'){e.preventDefault();$('#dNext').click()}else if(e.key==='h')$('#dHint').click()}});
 
 // ---------- my games (Lichess and Chess.com) ----------
@@ -1208,7 +1221,7 @@ async function sbInit(){
 sbInit();
 
 // ---------- what's new ----------
-const NEWS=[{"id": "cat-2026-12-18b", "date": "2026-12-18", "en": ["<b>New logo:</b> the Catalan bishop on its long diagonal.", "Lines are now grouped as <b>Open Catalan</b> and <b>Closed Catalan</b> in the drill, master games and My games."], "es": ["<b>Nuevo logo:</b> el alfil catalán en su gran diagonal.", "Las líneas se agrupan ahora como <b>Catalana Abierta</b> y <b>Catalana Cerrada</b> en la práctica, las partidas de maestros y Mis partidas."]},{"id": "cat-2026-12-18", "date": "2026-12-18", "en": ["<b>The Catalan Trainer is here.</b> Drill the main lines of 1.d4 Nf6 2.c4 e6 3.g3 from about 4,000 master positions, replay 200 master games, play Stockfish from any position, and fetch your own Lichess and Chess.com games."], "es": ["<b>Llega el Entrenador de la Catalana.</b> Practica las líneas principales de 1.d4 Cf6 2.c4 e6 3.g3 con unas 4.000 posiciones de maestros, repasa 200 partidas de maestros, juega contra Stockfish desde cualquier posición y trae tus partidas de Lichess y Chess.com."]}];
+const NEWS=[{"id": "cat-2026-12-18c", "date": "2026-12-18", "en": ["<b>The screen stays on</b> while you drill, play or study, so your phone doesn't dim mid-line.", "The installed app shows how many positions are due on its icon (on phones and computers that support it).", "Drill shortcuts: <b>S</b> shows the move, <b>R</b> retries the line.", "The home screen shrinks to fit any window, and line chips wrap on phones instead of being cut off."], "es": ["<b>La pantalla se mantiene encendida</b> mientras practicas, juegas o estudias, así el móvil no se apaga a mitad de una línea.", "La app instalada muestra en su icono cuántas posiciones tienes pendientes (en móviles y ordenadores que lo permiten).", "Atajos en la práctica: <b>S</b> muestra la jugada, <b>R</b> repite la línea.", "La pantalla de inicio se ajusta a cualquier ventana, y las etiquetas de líneas se ajustan en el móvil en lugar de cortarse."]},{"id": "cat-2026-12-18b", "date": "2026-12-18", "en": ["<b>New logo:</b> the Catalan bishop on its long diagonal.", "Lines are now grouped as <b>Open Catalan</b> and <b>Closed Catalan</b> in the drill, master games and My games."], "es": ["<b>Nuevo logo:</b> el alfil catalán en su gran diagonal.", "Las líneas se agrupan ahora como <b>Catalana Abierta</b> y <b>Catalana Cerrada</b> en la práctica, las partidas de maestros y Mis partidas."]},{"id": "cat-2026-12-18", "date": "2026-12-18", "en": ["<b>The Catalan Trainer is here.</b> Drill the main lines of 1.d4 Nf6 2.c4 e6 3.g3 from about 4,000 master positions, replay 200 master games, play Stockfish from any position, and fetch your own Lichess and Chess.com games."], "es": ["<b>Llega el Entrenador de la Catalana.</b> Practica las líneas principales de 1.d4 Cf6 2.c4 e6 3.g3 con unas 4.000 posiciones de maestros, repasa 200 partidas de maestros, juega contra Stockfish desde cualquier posición y trae tus partidas de Lichess y Chess.com."]}];
 function newsShow(){const L=LANG==='es'?'es':'en';
   $('#newsBody').innerHTML=NEWS.map(n=>'<h3>'+new Date(n.date+'T12:00').toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})+'</h3><ul>'+n[L].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
   $('#newsBack').hidden=false;$('#newsOk').focus();S.newsSeen=NEWS[0].id;saveLocal()}
@@ -1221,6 +1234,10 @@ if(S.newsSeen!==NEWS[0].id){if(Object.keys(S.cards).length||S.rec.w+S.rec.d+S.re
 
 // ---------- home ----------
 function gambitKey(){let p=new Pos();for(const u of ['d2d4','g8f6','c2c4','e7e6','g2g3'])p=p.playUci(u);return p.key()}
+function homeFit(){ // shrink the home screen in steps until nothing needs scrolling
+  const b=document.body;b.classList.remove('fit1','fit2','fit3');if(cur!=='home')return;
+  for(const c of ['fit1','fit2','fit3']){if(document.scrollingElement.scrollHeight<=innerHeight+1)break;b.classList.add(c)}}
+addEventListener('resize',()=>{clearTimeout(homeFit.t);homeFit.t=setTimeout(homeFit,120)});
 function renderHome(){
   if(!ROOT)return;
   const side=tr(S.side==='w'?'White':'Black'),other=tr(S.side==='w'?'Black':'White');
@@ -1244,6 +1261,8 @@ function renderHome(){
   if(g)$('#hResumeTxt').textContent=tr('{0} vs Stockfish {1}',tr(g.me==='w'?'White':'Black'),lvT(g.level).replace(/ \(.*/,''))+' · …'+sL(lineText(g.path).split(' ').slice(-3).join(' '));
   $('#hSound').innerHTML=S.sound?ICON_SOUND:ICON_MUTE;
   $('#offTxt').textContent=!navigator.onLine?tr('Offline · everything still works'):(navigator.serviceWorker&&navigator.serviceWorker.controller)?tr('Ready to play offline'):'';
+  homeFit();
+  try{if(navigator.setAppBadge){if(due)navigator.setAppBadge(due);else navigator.clearAppBadge()}}catch(e){}
 }
 window.addEventListener('online',renderHome);window.addEventListener('offline',renderHome);
 const ICON_SOUND=$('#hSound').innerHTML,ICON_MUTE=`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>`;
